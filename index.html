@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dernier Survivant | Aide d'urgence Goma, RDC</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome (pour les icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuration de la police par défaut */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* --- Animation du Diaporama --- */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 90vh; /* 90% de la hauteur de la fenêtre */
+            min-height: 600px;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            /* Animation: 24s au total (4 images * 6s) */
+            animation: fade 24s infinite;
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Application des images et délais d'animation */
+        /* Note : Assurez-vous que ces fichiers sont au même endroit que le .html */
+        .slide:nth-child(1) {
+            background-image: url('photo1.jpg'); /* Image 2 */
+            animation-delay: 0s;
+        }
+        .slide:nth-child(2) {
+            background-image: url('PHOTO2.jpg'); /* Image 3 */
+            animation-delay: 6s;
+        }
+        .slide:nth-child(3) {
+            background-image: url('PHOTO3.jpg'); /* Image 4 */
+            animation-delay: 12s;
+        }
+        .slide:nth-child(4) {
+            background-image: url('PHOTO5.jpg'); /* Image 5 */
+            animation-delay: 18s;
+        }
+
+        /* Keyframes pour l'animation de fondu */
+        @keyframes fade {
+            0% { opacity: 0; }
+            10% { opacity: 1; } /* 10% de 24s = 2.4s pour apparaître */
+            25% { opacity: 1; } /* Maintien (25% - 10% = 15% de 24s = 3.6s) */
+            35% { opacity: 0; } /* 10% de 24s = 2.4s pour disparaître */
+            100% { opacity: 0; }
+        }
+
+        /* Superposition sombre pour la lisibilité du texte */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        /* Contenu du héros au-dessus de la superposition */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Couleur principale (inspirée du template) */
+        .cta-button {
+            background-color: #137517ff; /* Un rouge humanitaire fort */
+        }
+        .cta-button:hover {
+            background-color: #39834aff;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-700">
+
+    <!-- =========== En-tête Supérieur (Contact) =========== -->
+    <div class="bg-gray-800 text-white text-sm py-2 px-6 hidden md:block">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex gap-6">
+                <span><i class="fas fa-phone mr-2"></i> +243 972102899 </span>
+                <span><i class="fas fa-envelope mr-2"></i> contact@derniersurvivant.org</span>
+            </div>
+            <div>
+                <!-- Les icônes sociales sont demandées en bas, donc nous laissons cet espace -->
+                <span>Aide d'urgence aux survivants des conflits armés en RDC</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========== En-tête Principal (Navigation) =========== -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-bold text-gray-800">
+              <img src=" 4 OM (1).jpg" alt="Logo du site" class="h-20 w-auto">
+                Dernier <span class="text-red-600">Survivant</span>
+            </a>
+            
+            <!-- Navigation (Desktop) -->
+            <nav class="hidden md:flex space-x-6 items-center">
+                <a href="#" class="text-gray-600 hover:text-red-600">Accueil</a>
+                <a href="#about" class="text-gray-600 hover:text-red-600">Qui sommes-nous</a>
+                <a href="#actions" class="text-gray-600 hover:text-red-600">Nos Actions</a>
+                <a href="#impact" class="text-gray-600 hover:text-red-600">Impact des Dons</a>
+                <a href="#blog" class="text-gray-600 hover:text-red-600">Blog</a>
+                <a href="#contact" class="text-gray-600 hover:text-red-600">Contact</a>
+                <a href="#rapport Annuel" class="text-gray-600 hover:text-red-600">rapport Annuel</a>
+                <a href="apropos.php" class="text-gray-600 hover:text-red-600">apropos de nous</a>
+            </nav>
+            
+            <!-- Bouton Don (Desktop) -->
+            <a href="#donate" class="hidden md:inline-block cta-button text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition-transform">
+                Faire un Don
+            </a>
+            
+            <!-- Bouton Menu (Mobile) -->
+            <button id="menu-btn" class="md:hidden text-2xl text-gray-800">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu (Mobile) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute top-full left-0 w-full z-30">
+            <a href="#" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Accueil</a>
+            <a href="#about" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Qui sommes-nous</a>
+            <a href="#actions" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Nos Actions</a>
+            <a href="#impact" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Impact des Dons</a>
+            <a href="#blog" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Blog</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Contact</a>
+            <a href="#donate" class="block px-6 py-4 cta-button text-white text-center font-semibold m-4 rounded-full">Faire un Don</a>
+        </div>
+    </header>
+
+    <!-- =========== Section Héros (Diaporama) =========== -->
+    <section class="slideshow-container">
+        <!-- Diaporama -->
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        
+        <!-- Superposition sombre -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Contenu -->
+        <div class="hero-content container mx-auto px-6 h-full flex flex-col justify-center items-center text-center text-white">
+            <span class="text-lg font-light uppercase tracking-wider mb-2">Au cœur de la crise à Goma, RDC</span>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                Quand tout est perdu, l'espoir est le dernier survivant.
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mb-8">
+                La guerre à Goma déchire des familles et laisse des milliers de personnes sans rien. Nous sommes sur le terrain pour fournir une aide vitale aux déplacés. Votre soutien est une question de survie.
+            </p>
+            <a href="#donate" class="cta-button text-white px-10 py-4 rounded-full font-semibold text-lg shadow-2xl hover:scale-105 transition-transform">
+                SOUTENIR UNE VICTIME
+            </a>
+        </div>
+    </section>
+
+    <!-- =========== Section À Propos (Notre Mission) =========== -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Notre Nom, Notre Promesse</h2>
+            <p class="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                "Dernier Survivant" n'est pas une fatalité, c'est un engagement. C'est la promesse faite à cette mère qui a tout perdu sauf ses enfants, à ce vieil homme qui protège son abri de fortune, à cet enfant qui cherche de l'eau. Dans l'enfer de la guerre à Goma, nous nous battons pour que l'humanité et l'espoir soient les derniers à tenir debout. Nous sommes leur voix, leurs mains et leur bouclier.
+            </p>
+        </div>
+    </section>
+    
+    <!-- =========== Section Nos Actions =========== -->
+    <section id="actions" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-12">Nos actions pour les surviants des conflits armés à l'Est de la RDC</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Action 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <i class="fas fa-utensils text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Aide Alimentaire Vitale</h3>
+                    <p class="text-gray-300">Distribution de kits alimentaires d'urgence (farine, huile, haricots) pour prévenir la famine dans les camps de déplacés.</p>
+                </div>
+                <!-- Action 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <i class="fas fa-hand-holding-water text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Accès à l'Eau Potable</h3>
+                    <p class="text-gray-300">Installation de points d'eau et distribution de pastilles de purification pour combattre le choléra et autres maladies hydriques.</p>
+                </div>
+                <!-- Action 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <i class="fas fa-clinic-medical text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Soins et Nutrition</h3>
+                    <p class="text-gray-300">Cliniques mobiles pour les soins de base et création d'espaces sécurisés pour le soutien psychosocial des enfants traumatisés.</p>
+                  </div>
+                    <!-- Action 4 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <i class="fas fa-clinic-medical text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Protection et Autonomisation de la femme</h3>
+                </div>
+                    <!-- Action 5 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <i class="fas fa-clinic-medical text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Protection de l'environnement et gestion des ressources naturelles</h3>
+                </div>
+                    <!-- Action 6 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                    <i class="fas fa-clinic-medical text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Promotion de la paix, de droits humains, de la democratie et de la justice transitionnelle pour les survivants</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========== Section Blog (Réaliste) =========== -->
+    <section id="blog" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 text-center mb-12">Dernières Nouvelles du Terrain</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://placehold.co/600x400/E63946/white?text=Urgence+Eau" alt="[Image d'une distribution d'eau]" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-gray-500">3 Novembre 2025</span>
+                        <h3 class="text-xl font-bold text-gray-800 my-2">Urgence Choléra : Nos équipes luttent contre la montre à Mugunga</h3>
+                        <p class="text-gray-600 mb-4">Face à la montée des cas, nos volontaires installent des unités de traitement et sensibilisent les familles...</p>
+                        <a href="#" class="text-red-600 font-semibold hover:underline">Lire la suite &rarr;</a>
+                    </div>
+                </div>
+                <!-- Article 2 -->
+                <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://placehold.co/600x400/1D3557/white?text=Témoignage" alt="[Image d'une mère et ses enfants]" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-gray-500">1 Novembre 2025</span>
+                        <h3 class="text-xl font-bold text-gray-800 my-2">Témoignage : "J'ai fui avec mes 5 enfants et ce sac de riz"</h3>
+                        <p class="text-gray-600 mb-4">Le récit poignant de Maman Esther, arrivée au camp de Rusayo il y a 48h. Elle est le visage de la résilience...</p>
+                        <a href="#" class="text-red-600 font-semibold hover:underline">Lire la suite &rarr;</a>
+                    </div>
+                </div>
+                <!-- Article 3 -->
+                <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://placehold.co/600x400/457B9D/white?text=Notre+Action" alt="[Image d'un enfant souriant]" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <span class="text-sm text-gray-500">30 Octobre 2025</span>
+                        <h3 class="text-xl font-bold text-gray-800 my-2">Un Espace pour Sourire : Ouverture de notre "Safe Space" pour enfants</h3>
+                        <p class="text-gray-600 mb-4">Au milieu du chaos, nos animateurs offrent aux enfants un lieu pour jouer, apprendre et juste être des enfants...</p>
+                        <a href="#" class="text-red-600 font-semibold hover:underline">Lire la suite &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========== Section Appel à l'Action (Don) =========== -->
+    <section id="donate" class="py-20 cta-button text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Chaque Don Est Une Vie Sauvée</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8">
+                Votre soutien immédiat permet d'acheter de la nourriture, des médicaments et des abris. Ne les laissons pas tomber.
+            </p>
+            <!-- Formulaire de don simple (exemple) -->
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                <button class="bg-white text-green-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-200 transition-colors">protection de la femme</button>
+                <button class="bg-white text-green-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-200 transition-colors">assisatnce humanitaire</button>
+                <button class="bg-white text-green-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-200 transition-colors">100$</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========== Pied de Page (Footer) =========== -->
+    <footer class="bg-gray-800 text-gray-300 pt-20 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Col 1: À Propos -->
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Le Dernier Survivant</h3>
+                    <p class="text-sm leading-relaxed">
+                        ONG d'intervention d'urgence humanitaire basée à Goma, RDC. Nous agissons là où les besoins sont les plus critiques.
+                    </p>
+                </div>
+                
+                <!-- Col 2: Liens Rapides -->
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Navigation</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-white">Qui sommes-nous</a></li>
+                        <li><a href="#actions" class="hover:text-white">Nos Actions</a></li>
+                        <li><a href="#blog" class="hover:text-white">Blog / Actualités</a></li>
+                        <li><a href="#impact" class="hover:text-white">Impact de vos Dons</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contactez-nous</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact -->
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Contact Info</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-white"></i>
+                            <span>Av. des Volcans, Q. Les Volcans<br>Goma, Nord-Kivu, RDC</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-white"></i>
+                            <span>+243 972102899</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-white"></i>
+                            <span>contact@derniersurvivant.org</span>
+                            </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-white"></i>
+    
+                            <span>cordoo@derniersurvivant.org</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Col 4: Réseaux Sociaux (Tel que demandé) -->
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">Suivez-nous</h3>
+                    <p class="text-sm mb-4">La crise est en direct. Suivez nos actions et partagez l'urgence.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="text-gray-300 hover:text-white text-2xl" aria-label="Yahoo"><i class="fab fa-Yahoo-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ligne de séparation -->
+            <hr class="border-t border-gray-700 my-8">
+            
+            <div class="text-center text-sm text-gray-500">
+                © 2025 Le Dernier Survivant. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script simple pour le menu mobile
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Change l'icône de burger à croix
+            if (mobileMenu.classList.contains('hidden')) {
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            }
+        });
+    </script>
+
+</body>
+</html>
